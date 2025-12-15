@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+  --font-hand: var(--font-caveat);
 
-@theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  /* Warm/Organic Palette */
+  --background: hsl(35 30% 96%);
+  /* Very light warm beige/paper */
+  --foreground: hsl(25 10% 20%);
+  /* Soft charcoal/brown text */
+
+  --card: hsl(35 30% 94%);
+  --card-foreground: hsl(25 10% 20%);
+
+  --popover: hsl(35 30% 96%);
+  --popover-foreground: hsl(25 10% 20%);
+
+  --primary: hsl(25 40% 45%);
+  /* Rusty brown/terracotta */
+  --primary-foreground: hsl(35 30% 96%);
+
+  --secondary: hsl(30 15% 90%);
+  /* Light parchment */
+  --secondary-foreground: hsl(25 10% 20%);
+
+  --muted: hsl(30 10% 85%);
+  --muted-foreground: hsl(25 5% 50%);
+
+  --accent: hsl(25 40% 45%);
+  --accent-foreground: hsl(35 30% 96%);
+
+  --destructive: hsl(0 60% 40%);
+  --destructive-foreground: hsl(35 30% 96%);
+
+  --border: hsl(25 10% 80%);
+  --input: hsl(25 10% 80%);
+  --ring: hsl(25 40% 45%);
+
+  --radius: 0.5rem;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Custom premium aesthetic utilities */
+.glass-panel {
+  @apply bg-white/40 backdrop-blur-md border border-stone-200/50 shadow-lg;
+}
+
+.text-gradient {
+  /* For this vibe, less gradient, more solid serif elegance, or subtle ink texture */
+  @apply text-foreground;
+}
+
+/* Paper texture effect overlay */
+.paper-texture {
+  position: relative;
+}
+
+.paper-texture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  pointer-events: none;
 }
